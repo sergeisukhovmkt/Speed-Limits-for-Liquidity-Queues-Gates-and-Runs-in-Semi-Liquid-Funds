@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref,xcolor,enumitem}
+\usepackage[T1]{fontenc}
+
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\input{macros.tex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\sta}[1]{\textsc{[#1]}}
+\setlength{\parskip}{3pt}
+\title{\textbf{Speed Limits for Liquidity:\\ Queues, Gates, and Runs in Semi-Liquid Funds}}
+\author{Sergei Sukhov\thanks{Market Microstructure Research Lab (MMRL), Yerevan. \texttt{s.sukhov@mmrls.com}. Code, data and a test suite reproducing every number, table and figure: \texttt{gateq} replication package. Working paper, September 2026.}}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Semi-liquid funds---non-traded BDCs, interval and tender-offer funds, evergreen private-markets vehicles---repurchase shares each quarter at net asset value, up to a cap of typically 5\% of shares, and ration excess requests pro rata. Unfilled requests stay invested and can be submitted again. We build the first equilibrium model of this mechanism and derive three results. \emph{First}, a cap works as a speed limit: if the per-period drain it permits, $\kappa\,[\theta+\Lambda(1+\theta)]$, does not exceed the fund's excess return plus costless liquidity, $\pi+\Lambda\mu$, the fund is run-proof for every composition of its investor base. At stressed parameters a 5\% cap needs roughly 0.5--0.6\% per quarter of excess return to meet this test. \emph{Second}, above that floor, runs are sustained by the queue itself. In continuous time we characterise the run region in closed form: a run survives only if it leaves behind a backlog of liquidity-constrained investors large enough that the decline while the backlog clears makes staying worse than leaving. This \emph{backlog channel} makes tighter caps more fragile throughout the corridor. Quarterly NAV striking adds a separate \emph{lump channel} at loose caps. \emph{Third}, queue design matters as much as the cap. Carrying requests forward irrevocably, as many funds do, cuts the attentive share needed for a run by 11--80\% across our policy map (median 42\%; 32--42\% at a 5\% cap in our calibrations). First-in-first-out queues are worse still. Giving priority to verifiable hardship redemptions removes the backlog channel entirely. Using \EmpObs{} tender offers by \EmpFunds{} semi-liquid BDCs (\EmpQmin--\EmpQmax) we show that proration, absent for five years, reached \EmpPror\% of offers in 2026. Once a fund prorates, it prorates again with probability \EmpPone{}, and requests relative to the cap keep rising, as the backlog channel predicts.
+
+\medskip\noindent\textbf{JEL:} G01, G23, G28. \quad \textbf{Keywords:} semi-liquid funds, private credit, BDC, redemption gates, proration, runs, liquidity management tools.
+\end{abstract}
+
+\section{Introduction}
+
+Semi-liquid vehicles have become the main channel through which individual investors hold private credit, private equity and real estate. Evergreen private-credit assets alone exceed half a trillion dollars. Their liquidity promise is modest and precise. Each quarter the fund offers to repurchase shares at NAV, but only up to a cap (usually 5\% of shares outstanding). If requests exceed the cap, every request is filled pro rata, and the unfilled part either lapses and can be resubmitted, or is carried forward to the next window. In 2026 this promise was tested for the first time at scale. In our data, requests at the largest funds reached 10--18\% of shares per quarter against 5\% caps. Fills fell to 30--50\% of requested shares, and several funds prorated in consecutive quarters (Table~\ref{tab:episodes}). \cite{FGZ2026} document that 5\% caps have not eliminated run-like dynamics in this sector.
+
+Two policy views coexist. One holds that a quantity cap makes a run impossible: nobody can get out faster than 5\% per quarter, so there is no first-mover advantage to race for. The other holds that caps are what trigger runs, because investors rush to get in line before the gate binds. Existing theory cannot settle the question because it does not model the mechanism in use. Gates in the literature are suspensions of convertibility \cite{Engineer1989,Cipriani2014,Voellmy2021,Voellmy2024,HuangKeister2025,KissEtAl2025}. The swing-pricing literature has no quantity limit \cite{CGW2020}. Dynamic fund-run models concern daily open-end funds \cite{Zeng2017}. Stress-test models of BDCs treat redemptions as exogenous \cite{ChernenkoScharfstein2025}. None contains the defining feature of semi-liquid funds: \emph{a quantity cap with pro-rata rationing and rollover of unfilled requests.}
+
+\paragraph{What we do.} Investors in our model hold claims on a fund whose illiquid assets earn an excess return $\pi$ over their outside option. A fraction $\mu$ of assets repays each period at no cost; further cash is raised at a fire-sale haircut $\lambda$. Reported NAV may overstate true value by a factor $\theta$. Each investor is hit by a liquidity shock with hazard $\phi$ and must then exit. A fraction $\delta$ of investors is \emph{attentive} and chooses strategically when to request repurchase. The fund fills at most a fraction $\kappa$ of shares per period, pro rata.
+
+\paragraph{Results.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Speed-limit floor} (Theorem~\ref{thm:floor}). Let $\kappa_1$ solve $g(\kappa_1)=0$, where $g(q)$ is the growth rate of the exit price when a fraction $q$ is filled. If $\kappa\le\kappa_1$ there is no run equilibrium for \emph{any} $\delta$. In continuous time $\kappa_1=(\pi+\Lambda\mu)/[\theta+\Lambda(1+\theta)]$. This test uses no information about the investor base, which regulators cannot observe. Table~\ref{tab:speed} translates it into the excess return a 5\% cap requires.
+\item \textbf{Backlog channel} (Theorem~\ref{thm:backlog}). Above the floor, rescission (unfilled requests lapse) makes strategic tendering unravel from the end: the last strategic investors in line prefer to walk away and keep the franchise. A run can therefore survive only if, when strategic tendering stops, enough liquidity-shocked investors remain in the queue that the decline while they are served makes staying worse than leaving. We solve the model in closed form. The run region is $\max_i s(i;\delta,\kappa)\ge 1-x^*(\kappa)$, where $s$ is the backlog the run builds and $x^*$ the backlog it needs. The run's duration is explicit, and a scaling law reduces the run region to three dimensionless numbers. Tighter caps turn out to be \emph{more} fragile through almost the whole corridor above $\kappa_1$.
+\item \textbf{Lump channel} (Proposition~\ref{prop:onewindow}, Section~\ref{sec:discrete}). With quarterly NAV strikes, all fills in a window share one stale price, and a single window's drain can sustain a run without any backlog. This channel vanishes as the window shrinks. We prove the exact one-window condition for lax caps and verify numerically that the quarterly model converges to the continuous-time boundary.
+\item \textbf{Queue design} (Theorem~\ref{thm:hardship}, Proposition~\ref{prop:design}). (i) Priority for verifiable hardship redemptions eliminates the backlog channel. (ii) Irrevocable carry-forward removes the unravelling and lowers the run threshold $\delta^*$ in every case we compute, by 11--80\% (median 42\%). (iii) First-in-first-out (FIFO) ordering is more fragile than pro rata. This formalises the industry's historical move away from FIFO \cite{PREA} and informs current regulatory choices, such as ESMA's question on whether investors may cancel the unexecuted part of gated orders.
+\item \textbf{Evidence} (Section~\ref{sec:empirics}). From \EmpObs{} SEC tender-offer filings we build a fund-quarter panel of requests, caps and fills. Proration was absent before 2026 and hit \EmpPror\% of offers in 2026. It is highly persistent: $\Pr(\text{prorate}_{t+1}\mid\text{prorate}_t)=\EmpPone$ against \EmpPzero{} otherwise. Requests relative to the cap rise from \EsMone{} in the quarter before the first proration to \EsZero{} and then \EsOne.
+\end{enumerate}
+
+\paragraph{Why it matters.} For managers and boards the message is concrete. A cap is safe for any investor base only if it lies below $\kappa_1$, and $\kappa_1$ falls sharply as marks become stale ($\theta$) and secondary discounts widen ($\lambda$). Above the floor, \emph{how} the queue is run matters as much as how wide it is. For regulators the results rank liquidity-management designs by robustness, and they identify a cheap tool---hardship priority---that removes the self-fulfilling component of a queue. Stale NAVs matter twice. They lower the floor through $\theta$, and they create the lump channel through discrete NAV strikes.
+
+\paragraph{Related literature.} Beyond the papers above, we build on bank-run theory with partial suspension \cite{DiamondDybvig1983,Engineer1989,EnnisKeister2009} and on global games \cite{GoldsteinPauzner2005}. Our continuous-time structure, in which the relevant state is a queue that drains at a known rate, relates to dynamic runs with staggered claims \cite{HeXiong2012}. We show that the standard supermodularity argument fails here because early tendering drains the pool of future tenderers (Section~\ref{sec:gg}). \cite{Roncalli2021} describes gated redemption schedules with deferral in a stress-testing context, without an equilibrium analysis. Empirically, we complement \cite{FGZ2026} with request-level data from tender-offer filings.
+
+\section{Model}\label{sec:model}
+
+\paragraph{Fund.} Time is divided into repurchase windows $t=0,1,\dots$ of length $\Delta$ (a quarter in the baseline). Values are measured relative to the investor's outside option, so cash paid out does not grow. True NAV per share is $a_t$. Reported NAV is $(1+\theta)a_t$ with $\theta\ge0$ (stale or optimistic marks). The exit price is $P_t=p\,a_t$ with $p=(1-f)(1+\theta)$, where $f$ is a repurchase fee that stays in the fund. Illiquid assets grow at gross rate $G=1+\pi$ per window. A fraction $\mu$ of assets repays at par each window, and any further cash is raised by selling assets at haircut $\lambda$. Write $\Lambda=\lambda/(1-\lambda)$ and $\zeta=p(1+\Lambda)-1$, the value drained from remaining holders per unit of shares filled.
+
+\paragraph{Policy.} At most $\kappa S_t$ of the $S_t$ outstanding shares are filled per window. If requests exceed the cap, they are filled pro rata. The baseline rule is \emph{rescission}: the unfilled part of a request lapses, and the holder decides again next window. This is economically identical to cancel-and-resubmit plans, and to carry-forward plans in which requests can be withdrawn. Section~\ref{sec:design} studies alternatives.
+
+\paragraph{Investors.} There is a continuum of investors. Each is hit by a liquidity shock with hazard $\phi$; shocked investors request repurchase every window until filled. A fraction $\delta$ is attentive: while unshocked, they choose each window whether to request. The rest request only when shocked.
+
+\paragraph{Law of motion.} If a fraction $q$ of shares is filled at price multiple $p$,
+\begin{equation}\label{eq:rho}
+a_{t+1}=\rho(q;p)\,a_t,\qquad \rho(q;p)=\frac{G\,[1-qp-\Lambda(qp-\mu)^+]}{1-q}.
+\end{equation}
+For $p\ge1$, $\rho$ is decreasing in $q$. In normal times fills equal $\phi$ and $\rho_n=\rho(\phi;1+\theta)$. An unshocked holder who never requests strategically is worth $V_n=\mathbb E[\rho_n^\tau]=\phi\rho_n/(1-(1-\phi)\rho_n)$ times the current exit price, where $\tau\sim\mathrm{Geom}(\phi)$. We assume $\phi<\kappa$ (the cap does not bind in normal times) and $V_n\ge1$ (staying is worthwhile in normal times; otherwise exit is fundamental rather than a run).
+
+\paragraph{Equilibrium.} A symmetric equilibrium is a request path $\sigma_t\in\{0,1\}$ for attentive unshocked investors that is a best response to the price and fill path it generates. A \emph{run} is an equilibrium with $\sigma_t=1$ for some $t$. The no-run equilibrium ($\sigma\equiv0$) always exists when $V_n\ge1$.
+
+\begin{lemma}[Pro-rata neutrality]\label{lem:neutral} \sta{proved}
+Let $x_t\in(0,1]$ be the window-$t$ fill ratio and $W_t$ the value of a share carried unfilled into window $t+1$ under optimal continuation. Requesting is worth $x_tP_t+(1-x_t)W_t$ and not requesting is worth $W_t$. Hence requesting is optimal iff $P_t\ge W_t$, whatever $x_t$. $W_t$ is a convex combination of future exit prices.
+\end{lemma}
+The cap never deters requests directly. It works only through the price path it induces.
+
+\section{The speed-limit floor}\label{sec:floor}
+
+\begin{theorem}[Floor]\label{thm:floor} \sta{proved}
+Let $\kappa_1$ be the root of $\rho(\kappa;1+\theta)=1$:
+\[
+\kappa_1=\frac{G(1+\Lambda\mu)-1}{G(1+\theta)(1+\Lambda)-1}\ \ (\text{fire-sale branch}),\qquad \kappa_1\approx\frac{\pi+\Lambda\mu}{\pi+\theta+\Lambda(1+\theta)}.
+\]
+(i) $V_n\ge1\iff\phi\le\kappa_1$. (ii) If $\phi<\kappa\le\kappa_1$, no run equilibrium exists for any $\delta\in[0,1]$.
+\end{theorem}
+\begin{proof}
+The map $h(q)=1-qp-\Lambda(qp-\mu)^+-(1-q)/G$ is concave with $h(0)=1-1/G>0$. Hence $\{q\in[0,1):\rho(q)\ge1\}=[0,\kappa_1]$, which gives (i) because $V_n\ge1\iff\rho_n\ge1$. For (ii), under any request profile the fill rate satisfies $q_t\le\kappa\le\kappa_1$, so $\rho(q_t)\ge1$, with strict inequality for $q_t<\kappa_1$. The exit price is therefore non-decreasing along every path, and strictly increasing whenever $q_t<\kappa_1$. A holder who does not request exits almost surely at a later price at least as high. So $W_t\ge P_t$, with strict inequality except in the knife-edge case $\kappa=\kappa_1$, and by Lemma~\ref{lem:neutral} requesting is not strictly optimal. \qedhere
+\end{proof}
+
+A cap below $\kappa_1$ is a \emph{speed limit}: it caps the rate at which exits can drain value below the rate at which the portfolio replenishes it. This is the only region in which run-proofness does not depend on the investor base. In continuous time (Section~\ref{sec:ct}) the floor is exactly $\kappa_1=(\pi+\Lambda\mu)/\zeta$. The run-proof condition is therefore
+\begin{equation}\label{eq:speedlimit}
+\underbrace{\kappa\,[\theta+\Lambda(1+\theta)]}_{\text{drain the cap permits}}\ \le\ \underbrace{\pi+\Lambda\mu}_{\text{replenishment}}.
+\end{equation}
+Table~\ref{tab:speed} gives the excess return per quarter needed for a 5\% cap to pass this test. With accurate marks and moderate discounts, 0.2--0.4\% per quarter suffices. With 3\% overstated marks and an 8\% secondary discount it takes 0.5--0.55\%, and with 5\% overstatement and 12\% discounts close to 0.9\%. Stress raises $\theta$ and $\lambda$ and lowers $\pi$ and $\mu$, which pushes funds above the floor exactly when it matters.
+
+\begin{table}[t]\centering\small
+\caption{Speed limit: excess return per quarter (\%) needed for a 5\% quarterly cap to be run-proof for every investor base, $\pi\ge0.05\,\zeta-\Lambda\mu$.}\label{tab:speed}
+\input{tab_speedlimit.tex}
+\end{table}
+
+\paragraph{Fees.} A fee charged when requests exceed $\kappa_1$ restores $\rho(\kappa;p)\ge1$ if $f\ge f^\dagger(\kappa)=1-y(\kappa)/[\kappa(1+\theta)]$, where $y=[1+\Lambda\mu-(1-\kappa)/G]/(1+\Lambda)$. This fee is run-proof for every $\delta$ by the proof of Theorem~\ref{thm:floor}. At $\kappa=1$ it equals $1-[1-\lambda(1-\mu)]/(1+\theta)$, which is full-internalisation swing pricing, so gates and fees lie on one frontier with swing pricing at its end. The exact fee that deters runs as $\delta\to1$ coincides with $f^\dagger$ near the floor ($0.538\%$ vs $0.539\%$ at $\kappa=4.5\%$; $1.572\%$ vs $1.588\%$ at $5\%$, $\pi=0.40\%$) and lies below it at looser caps (Figure~\ref{fig:fee} in the Appendix). Near the floor $f^\dagger$ is a small difference of order-$\kappa$ terms, so its level depends on timing conventions at order $\pi/[(1+\Lambda)(1+\theta)]\approx0.36$ percentage points.
+
+\section{Continuous time: the backlog channel}\label{sec:ct}
+
+\paragraph{Set-up.} Let windows shrink to zero with all rates fixed. With fill rate $q_t\in[0,\kappa]$ (share of shares per quarter), the exit price grows at
+\[
+\dot a_t/a_t=g(q_t),\qquad g(q)=\pi+q(1-p)-\Lambda(pq-\mu)^+,
+\]
+which is concave, piecewise linear and decreasing, and equals $\pi+\Lambda\mu-\zeta q$ on the fire-sale branch. Then $\kappa_1=(\pi+\Lambda\mu)/\zeta$ and $V_n=\phi/(\phi-g(\phi))$, so again $V_n\ge1\iff\phi\le\kappa_1$. If the requesting mass is positive, the cap binds: shares fall at rate $\kappa$ and each requesting share is filled at hazard $h_t=\kappa/r_t$, where $r_t$ is the queue as a fraction of shares. Otherwise shocked investors are filled on arrival. For $\kappa>\kappa_1$ write $\gamma=-g(\kappa)>0$ for the rate at which the price falls while the cap binds, and $\beta=\kappa-\phi>0$.
+
+\paragraph{HJB form of Lemma~\ref{lem:neutral}.} Let $v=V/P$ and $u=U/P$ be the values of unshocked and shocked holders relative to the price. Then
+\[
+\dot v=-\sigma h(1-v)-\phi(u-v)+\gamma v,\qquad \dot u=-h(1-u)+\gamma u,
+\]
+and requesting ($\sigma=1$) is optimal iff $v\le1$, independent of $h$.
+
+\begin{lemma}[Queue kinematics]\label{lem:kin} \sta{proved}
+While the cap binds, the unshocked non-requesting fraction $i_t$ grows as $\dot i=\beta i$, and the queue is $r=1-i$. A queue that starts with non-requesting fraction $i_0$ therefore clears after exactly $\ln(1/i_0)/\beta$. If all attentive investors request from $t=0$ with no initial backlog, then $i_t=(1-\delta)e^{\beta t}$, and the attentive still in line are
+\[
+a(i)=\delta\Big(\frac{i}{1-\delta}\Big)^{-\phi/\beta}\Big(\frac{1-i}{\delta}\Big)^{\kappa/\beta},
+\qquad\text{so the shocked backlog is}\quad s(i)=1-i-a(i).
+\]
+\end{lemma}
+\begin{proof}
+Normalising by shares, which fall at rate $\kappa$, gives $\dot i=-\phi i+\kappa i$. Attentive investors in line satisfy $\dot a=a(\kappa-\phi-\kappa/(1-i))$. Integrate using $\int\kappa/(1-ce^{\beta t})dt=\kappa t-(\kappa/\beta)\ln(1-ce^{\beta t})$ and substitute $e^{-\phi t}=(i/(1-\delta))^{-\phi/\beta}$. \qedhere
+\end{proof}
+
+\begin{lemma}[Backlog phase]\label{lem:backlog} \sta{proved}
+Suppose strategic requests have stopped and a fraction $x$ of shares is unshocked and outside the queue, so only shocked investors are in line until $x$ reaches 1. Let $A=(\kappa+\gamma)/\beta$, $B=\kappa/\beta$, $C=(\phi+\gamma)/\beta$. Then the value (relative to price) of a shocked share in line is
+\[
+u(x)=1-\frac{\gamma}{\beta}(1-x)^{-B}\int_x^1\Big(\frac{x}{s}\Big)^{A}(1-s)^B\frac{ds}{s}\in(0,1),
+\]
+and the value of an unshocked share outside the queue is
+\[
+W(x)=x^C V_n+\frac{\phi}{\beta}\int_x^1u(s)\Big(\frac{x}{s}\Big)^{C}\frac{ds}{s}.
+\]
+$W(1)=V_n>1$, $W(0^+)\le\phi/(\phi+\gamma)<1$, and at any $x$ with $W(x)=1$, $W'(x)=[(\phi+\gamma)-\phi u(x)]/(\beta x)>0$. Hence $W$ crosses 1 exactly once, at a unique $x^*(\kappa)\in(0,1)$.
+\end{lemma}
+\begin{proof}
+Change variables from $t$ to $x$ ($dt=dx/(\beta x)$) in the linear ODEs of the HJB with $h=\kappa/(1-x)$ and $\sigma=0$. For $y=1-u$, $y'-y[\kappa/(\beta x(1-x))+\gamma/(\beta x)]=-\gamma/(\beta x)$. The integrating factor $x^{-A}(1-x)^{B}$ vanishes at $x=1$, where $y=0$ (the queue clears), which gives the formula; $y>0$ because $\gamma>0$. For $W$, $W'=[(\phi+\gamma)W-\phi u]/(\beta x)$ with $W(1)=V_n$; integrate with factor $x^{-C}$. The bound on $W(0^+)$ follows from $u\le1$. The slope at a crossing uses $u<1$, and a function that can cross level 1 only upward crosses it once. \qedhere
+\end{proof}
+
+\begin{theorem}[Backlog channel: exact run region]\label{thm:backlog} \sta{proved, for runs consisting of one interval of strategic requests}
+Let $\phi<\kappa$ and $\kappa>\kappa_1$. There is an equilibrium in which attentive investors request on $[0,\tau)$ and hold afterwards if and only if
+\[
+\max_{i\in[1-\delta,1)} s(i)\ \ge\ 1-x^*(\kappa).
+\]
+The switch point solves $s(i_\tau)=1-x^*$ with $\tau=\ln(i_\tau/(1-\delta))/\beta$, and the cap binds until $T=\tau+\ln(1/x^*)/\beta$. Generically, when $\delta$ exceeds the threshold $\delta^*(\kappa)$ there are two such runs (short and long) besides the no-run equilibrium.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency.} After $\tau$, attentive investors are outside the queue with ratio $w(\tau)=W(x^*)=1$. Forward in time, whenever $w=1$ we have $\dot w=\phi(1-u)+\gamma>0$, so $w\ge1$ on $[\tau,T]$ and holding is optimal. Before $\tau$, $v(\tau)=1$ and $\dot v|_{v=1}=\phi(1-u)+\gamma>0$, so going backward $v$ drops below 1 and cannot return to it: requesting is optimal on $[0,\tau)$. \emph{Necessity.} At the last instant of strategic requests, continuity of $v$ and the optimality of both actions around $\tau$ require the post-exit ratio $W(1-s_\tau)$ to equal 1, i.e.\ $s_\tau=1-x^*$. Along a single-interval profile the attainable backlog is $s(i)$ of Lemma~\ref{lem:kin}. A delayed start is a pure time shift, because without binding all masses shrink at rate $\phi$ and fractions are constant. \qedhere
+\end{proof}
+
+\begin{remark}
+Profiles with several separate intervals of strategic requests are not covered by the necessity part. Each such interval must end at an indifference point satisfying the same condition. We conjecture, and find in every numerical case, that splitting an interval never builds a larger backlog. \sta{sketch}
+\end{remark}
+
+\paragraph{Reading.} In continuous time strategic requests alone cannot sustain a run. Near the end, the few strategic investors still in line would rather step out and keep the franchise, so the run unravels unless it has trapped enough \emph{liquidity-shocked} investors behind it. Those investors keep the cap binding, and the price falling, after strategic requests stop. The run is self-fulfilling through the investors it traps. This mechanism cannot arise in models where gates are suspensions.
+
+\begin{corollary}[Shape of the run region]\label{cor:shape}
+(i) \sta{proved} $\delta^*(\kappa)>0$ for every $\kappa$: continuous time has no ``ceiling'' above which small attentive shares suffice. (ii) \sta{proved} $\delta^*(\kappa)\to1$ as $\kappa\downarrow\kappa_1$, because $\gamma\to0$ forces $x^*\to0$. The convergence is logarithmic: at $\pi=0.32\%$, $\delta^*=0.97,\,0.79,\,0.53$ at $\kappa-\kappa_1=10^{-7},10^{-4},3\cdot10^{-3}$. (iii) \sta{sketch} $\delta^*(\kappa)\to1$ as $\kappa\to\infty$. (iv) \sta{numerical} Outside a thin layer above $\kappa_1$, $\delta^*$ increases with $\kappa$: \emph{tighter caps are more fragile}. (v) \sta{numerical} The attainable backlog is increasing in $\delta$ (no violations in $19\times200$ cells), so $\delta^*$ is a threshold.
+\end{corollary}
+
+\begin{proposition}[Scaling law]\label{prop:scale} \sta{proved}
+The continuous-time equilibrium set depends on the primitives only through $(\kappa/\phi,\ \gamma/\phi,\ V_n)$. On the fire-sale branch, with $\zeta$ fixed, it depends only on the cap multiple $m=\kappa/\kappa_1$ and the franchise $V_n$.
+\end{proposition}
+\begin{proof}
+Rescaling time by $\phi$ turns every ODE above into one with rates $\kappa/\phi$, $\gamma/\phi$, $\beta/\phi$ and terminal value $V_n$. With $\zeta$ fixed, $\kappa_1/\phi=1+(1-1/V_n)/\zeta$ and $\gamma=\zeta(\kappa-\kappa_1)$. \qedhere
+\end{proof}
+This is why Figure~\ref{fig:policy} can present the whole run region as a function of two numbers a fund can estimate: how far its cap sits above its floor, and how valuable staying is in normal times.
+
+\section{Quarterly windows: the lump channel}\label{sec:discrete}
+
+Actual funds strike NAV once per window. All fills in that window are paid the same price, while the loss they cause lands on remaining holders the next window. This creates a second, purely discrete source of runs.
+
+\begin{proposition}[One-window runs]\label{prop:onewindow} \sta{proved}
+Let $q_0=\phi+\delta(1-\phi)$ and $\kappa\ge q_0$, so the cap does not bind when all attentive investors request at once. The profile ``attentive investors request in window 0 only'' is an equilibrium if and only if
+\[
+\rho(q_0;1+\theta)\,V_n\ \le\ \rho_n.
+\]
+\end{proposition}
+\begin{proof}
+All attentive investors are filled at $P_0$. From window 1 onward only inattentive holders remain, fills equal $\phi$, and $P_{t+1}=P_t\rho_n$. A deviator who holds exits at the first shock $\tau\ge1$ and receives $\mathbb E[P_0\rho(q_0)\rho_n^{\tau-1}]=P_0\rho(q_0)V_n/\rho_n$. Requesting later is never profitable because the price rises from window 1 onward. \qedhere
+\end{proof}
+
+This is the Diamond--Dybvig run of an uncapped NAV fund, and the solver reproduces it exactly (test suite). When $\kappa<q_0$, rationing spreads the run over several windows. A single window of drain can still outweigh the franchise when $\rho(\kappa)V_n<1$, that is, when $\kappa$ exceeds the Part-I ceiling $\bar m$ (21.5\% and 33.5\% of shares in our two calibrations). Figure~\ref{fig:conv} and Table~\ref{tab:conv} separate the two channels. Refining the window at fixed rates (quarter, month, week) makes $\delta^*$ converge to the closed form of Theorem~\ref{thm:backlog}. For example, at $\pi=0.40\%$ and $\kappa=10\%$, $\delta^*=0.913,\ 0.933,\ 0.940$ against $0.940$. The solver's run timing matches the long root of Theorem~\ref{thm:backlog} to within 0.2 quarters: $(\tau,T)=(52.9,64.7)$ against $(52.9,64.9)$. Everything the quarterly model shows beyond the continuous-time curve is the lump channel. It switches on near $\bar m$ and disappears as windows shrink.
+
+\begin{table}[t]\centering\small
+\caption{Run threshold $\delta^*$ under pro rata with rescission: discrete windows of length $\Delta$ (quarters) against the closed form. $\theta=3\%$, $\lambda=8\%$, $\mu=1.5\%$, $\phi=3\%$ per quarter.}\label{tab:conv}
+\input{tab_convergence.tex}
+\end{table}
+
+\section{Queue design}\label{sec:design}
+
+We compare four rules actually used by funds. (PR-R) pro rata, requests lapse or can be withdrawn---the baseline. (PR-C) pro rata, unfilled requests carried forward irrevocably. (FIFO-C) first-in-first-out by request date, pro rata within a date, irrevocable. (H$\omega$) PR-R plus priority for a fraction $\omega$ of liquidity shocks that are verifiable (death, disability, required minimum distributions).
+
+\begin{theorem}[Hardship priority removes the backlog channel]\label{thm:hardship} \sta{proved in continuous time}
+Under (H1) no run equilibrium exists in continuous time, for any $\delta$ and $\kappa$.
+\end{theorem}
+\begin{proof}
+Shocked investors are served before everyone else, and the shock flow is at most $\phi<\kappa$, so the queue never contains shocked investors. Let $\tau$ be the supremum of times with strategic requests; $\tau$ is finite because the attentive mass decays at rate at least $\phi$. After $\tau$ the cap does not bind and the price grows at $g(\phi)\ge0$, so the ratio of an unshocked holder right after $\tau$ is $V_n>1$. By continuity $v>1$ just before $\tau$, and nobody requests there---a contradiction unless $\tau=0$. \qedhere
+\end{proof}
+
+\begin{proposition}[Irrevocability and FIFO increase fragility]\label{prop:design}
+(i) \sta{proved} Under FIFO-C, attentive investors who request at the onset are filled earlier, in the first-order stochastic dominance sense, than under PR-C. Since the price falls while the cap binds, their value is higher.
+(ii) \sta{numerical} $\delta^*_{\mathrm{FIFO\text{-}C}}<\delta^*_{\mathrm{PR\text{-}C}}<\delta^*_{\mathrm{PR\text{-}R}}$ in all 48 continuous-time cells on the grid $\phi\in\{2,3,6,10\}\%$, $V_n\in\{1.01,1.02,1.05,1.10\}$, $\kappa/\kappa_1\in\{1.2,1.5,2.5\}$, with no violations, and in quarterly and monthly windows (Table~\ref{tab:design}).
+\end{proposition}
+\begin{proof}[Proof of (i)]
+The cohort requesting at $t=0$ is served ahead of all later cohorts under FIFO-C, and receives only a pro-rata share of capacity under PR-C, so its fill-time distribution under FIFO-C is dominated. \qedhere
+\end{proof}
+
+Under irrevocable carry-forward, a strategic investor cannot step out of line when the run is about to end. The unravelling that disciplines runs under rescission disappears, and the committed attentive mass acts as its own backlog. Table~\ref{tab:design} and Figure~\ref{fig:design} show magnitudes. At a 5\% cap and $\pi=0.32\%$, the run threshold falls from 0.52 (PR-R) to 0.30 (PR-C) and 0.27 (FIFO-C) with quarterly windows. Priority for half of all shocks raises it to 0.64, and priority for all shocks eliminates runs until the lump region. Figure~\ref{fig:policy} generalises the comparison over $(\kappa/\kappa_1,V_n)$ using Proposition~\ref{prop:scale}.
+
+\begin{table}[t]\centering\small
+\caption{Run threshold $\delta^*$ by queue rule. ``none'': no run for any $\delta<1$.}\label{tab:design}
+\input{tab_design.tex}
+\end{table}
+
+\paragraph{Enlarging the offer.} Several managers raised caps in 2026 (e.g.\ BCRED to 7\% of shares). In the corridor, backlog-channel fragility falls as $\kappa$ rises (Corollary~\ref{cor:shape}(iv)): at $\pi=0.32\%$, $\delta^*$ moves from 0.52 at 5\% to 0.62 at 7.5\% with quarterly windows. The gain reverses once $\kappa$ approaches the lump region near $\bar m$.
+
+\section{Evidence from tender-offer filings}\label{sec:empirics}
+
+\paragraph{Data.} Semi-liquid BDCs repurchase shares through issuer tender offers. For each offer they file a Schedule TO-I stating shares outstanding and the offer amount, and a final amendment reporting the shares tendered and accepted. We download every such filing from 2021 to September 2026 for 36 perpetual non-traded BDCs and parse them. Requests are split by share class where necessary, and each final amendment is matched to its offer by expiry date. The result is a panel of \EmpObs{} fund-quarters for \EmpFunds{} funds. Parsing rules and a manual check of randomly drawn filings are documented in the replication package. Coverage of some large sponsors is incomplete: filings with non-standard wording are dropped rather than guessed.
+
+\paragraph{Facts.} (1) Until 2025 proration never occurred, and at most \EmpOverPre\% of offers in any year had requests above the offer. In 2026, \EmpOver\% of offers were oversubscribed and \EmpPror\% were prorated. (2) Proration is persistent: $\Pr(\text{prorate}_{t+1}\mid\text{prorate}_t)=\EmpPone$ against \EmpPzero{} otherwise, and six of seven proration spells are ongoing at the end of the sample. (3) Around the first proration ($N=\EsN$ funds), mean requests relative to the offer go from \EsMfour{} four quarters before to \EsMtwo{}, \EsMone{}, \EsZero{} at the event and \EsOne{} the quarter after, while the fill ratio falls to \EsXzero--\EsXone\% (Figure~\ref{fig:emp}). (4) At the largest funds, requests rose over consecutive windows while the cap stayed fixed (Table~\ref{tab:episodes}).
+
+\paragraph{Interpretation.} The pattern of rising requests after proration is what the backlog channel implies: unfilled requests come back, and new shocks join a longer line. The four-quarter build-up before the first proration points to deteriorating fundamentals---lower $\pi$ and higher $\theta$ and $\lambda$---moving funds towards and across $\kappa_1$, rather than to a pure sunspot. Requests of 10--18\% of shares are still far below the 30\%-plus of shares that a self-fulfilling run requires in the model at calibrated parameters (Table~\ref{tab:design}), so the 2026 episodes look like fundamental outflows under rationing that have not (yet) tipped into self-fulfilling runs. The model's value is to say where that tipping point lies and which queue designs move it.
+
+\begin{table}[t]\centering\small
+\caption{Oversubscribed offers since 2025Q4 (parsed from SEC Schedule TO-I/A filings).}\label{tab:episodes}
+\input{tab_episodes.tex}
+\end{table}
+
+\section{Uniqueness and global games}\label{sec:gg}
+
+Under common knowledge the model has up to three equilibria (Theorem~\ref{thm:backlog}). A global-games refinement would pin down one. Two ingredients are present. There are dominance regions: holding is dominant if $\kappa\le\kappa_1$, and requesting is dominant if $\phi>\kappa_1$, since then $g<0$ on every path. And there is monotonicity in the state: values fall pointwise in the path of the queue fraction $r(\cdot)$. \sta{proved} But the game is \emph{not} supermodular in strategy profiles. \sta{proved by example} Let $\sigma$ request on $[0,\infty)$ and $\sigma'$ only from $t_1>0$, so $\sigma\ge\sigma'$. Under $\sigma$ the queue at $t_1$ is $1-(1-\delta)e^{\beta t_1}<\delta$, while under $\sigma'$ it is $\delta$. Requesting early drains the pool of future requesters. The standard theorems of \cite{GoldsteinPauzner2005} therefore do not apply as they stand. A formulation with staggered review opportunities in the spirit of \cite{HeXiong2012}, with state (fundamental, queue, attentive stock), is the natural route and is left open. Our policy results do not depend on selection: they concern whether runs \emph{can} occur (Theorems~\ref{thm:floor}, \ref{thm:backlog}, \ref{thm:hardship}) and how the run region shifts across designs.
+
+\section{Policy implications}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Compute the floor.} Boards can estimate $\kappa_1=(\pi+\Lambda\mu)/[\theta+\Lambda(1+\theta)]$ from observable inputs: excess yield net of fees and expected losses ($\pi$), repayment rates ($\mu$), secondary-market discounts ($\lambda$), and NAV premia over traded twins ($\theta$). A cap below $\kappa_1$ is robust to any investor base. Above it, robustness depends on how many investors are attentive (platform- and adviser-intermediated money), which is not disclosed.
+\item \textbf{Marks matter twice.} $\theta$ lowers the floor, and quarterly strikes at stale NAV create the lump channel. Charging an exit fee equal to the estimated overstatement sets $p=1$ and raises $\kappa_1$ to $(\pi+\Lambda\mu)/\Lambda$.
+\item \textbf{Let unfilled requests lapse or be withdrawn; avoid irrevocable carry-forward and FIFO.} At identical caps, these choices lower the attentive share needed for a run by 11--80\% (median 42\%).
+\item \textbf{Give priority to verifiable hardship.} It removes the self-fulfilling backlog at little cost to other investors, because hardship flows are small relative to the cap.
+\item \textbf{Enlarging offers can stabilise} within the corridor, but not near the lump region.
+\end{enumerate}
+
+\section{Robustness, verification and limitations}
+
+Every number in this paper is produced by the replication package, which includes 18 automated tests. The tests cover: (i) the floor as an exact root; (ii) no runs below the floor on 1{,}480 grid cells; (iii) agreement of the reference and accelerated solvers; (iv) convergence of discrete $\delta^*$ to the closed form within 0.01 at weekly windows; (v) run timing against Theorem~\ref{thm:backlog}; (vi) the one-window benchmark; (vii) the scaling law; (viii) the design ranking on random parameter draws; and (ix) the removal of an earlier floating-point artefact. That artefact produced spurious long runs when shares outstanding fell below $10^{-15}$ at $\phi=10\%$; the state is now renormalised every window.
+
+\emph{Limitations.} The model is in reduced form: $\pi$ and $\theta$ are exogenous, and $\pi$---the value of staying relative to the investor's actual alternative---is hard to measure. At $V_n=1.05$ the backlog-channel runs last 23--86 quarters. Durations comparable to observed episodes (about 7--16 quarters) arise only when the franchise is thin ($V_n\approx1.02$) or on the short root. We do not model leverage or credit-line covenants; \cite{ChernenkoScharfstein2025} show that these bind in stress, and they add a further clock. Inflows, time-varying marks, welfare and partial-position requests (over-tendering under pro rata) are left for future work.
+
+\begin{thebibliography}{99}\small
+\bibitem[Capponi et~al.(2020)]{CGW2020} Capponi, A., Glasserman, P., Weber, M. (2020). Swing pricing for mutual funds: breaking the feedback loop between fire sales and fund redemptions. \emph{Management Science} 66(8), 3581--3602.
+\bibitem[Chernenko and Scharfstein(2025)]{ChernenkoScharfstein2025} Chernenko, S., Scharfstein, D. (2025). Private credit and financial stability. Working paper, December 2025.
+\bibitem[Cipriani et~al.(2014)]{Cipriani2014} Cipriani, M., Martin, A., McCabe, P., Parigi, B. (2014). Gates, fees, and preemptive runs. FRBNY Staff Report 670.
+\bibitem[Diamond and Dybvig(1983)]{DiamondDybvig1983} Diamond, D., Dybvig, P. (1983). Bank runs, deposit insurance, and liquidity. \emph{Journal of Political Economy} 91(3), 401--419.
+\bibitem[Engineer(1989)]{Engineer1989} Engineer, M. (1989). Bank runs and the suspension of deposit convertibility. \emph{Journal of Monetary Economics} 24, 443--454.
+\bibitem[Ennis and Keister(2009)]{EnnisKeister2009} Ennis, H., Keister, T. (2009). Run equilibria in the Green--Lin model of financial intermediation. \emph{Journal of Economic Theory} 144, 1996--2020.
+\bibitem[Fang et~al.(2026)]{FGZ2026} Fang, C., Goldstein, I., Zeng, Y. (2026). The fragility of semi-liquid private credit funds. NBER Working Paper 35385.
+\bibitem[Goldstein and Pauzner(2005)]{GoldsteinPauzner2005} Goldstein, I., Pauzner, A. (2005). Demand-deposit contracts and the probability of bank runs. \emph{Journal of Finance} 60(3), 1293--1327.
+\bibitem[He and Xiong(2012)]{HeXiong2012} He, Z., Xiong, W. (2012). Dynamic debt runs. \emph{Review of Financial Studies} 25(6), 1799--1843.
+\bibitem[Huang and Keister(2025)]{HuangKeister2025} Huang, X., Keister, T. (2025). Can redemption fees prevent runs on funds? FRBNY Staff Report 1160.
+\bibitem[Kiss et~al.(2025)]{KissEtAl2025} Kiss, H.~J., Rosa Garc\'ia, A., Voellmy, L. (2025). Redemption fees and gates in the lab. SNB Working Paper 10/2025; \emph{Journal of Money, Credit and Banking}, forthcoming.
+\bibitem[PREA]{PREA} Pension Real Estate Association. Negative fundraising: redemption queues in open-end commingled funds. \emph{PREA Quarterly}.
+\bibitem[Roncalli(2021)]{Roncalli2021} Roncalli, T. (2021). Liquidity stress testing in asset management, Part 3. Amundi Working Paper.
+\bibitem[Voellmy(2021)]{Voellmy2021} Voellmy, L. (2021). Preventing runs with fees and gates. \emph{Journal of Banking \& Finance} 125, 106065.
+\bibitem[Voellmy(2024)]{Voellmy2024} Voellmy, L. (2024). Preventing runs under sequential revelation of liquidity needs. \emph{Journal of Economic Dynamics and Control} 158, 104789.
+\bibitem[Zeng(2017)]{Zeng2017} Zeng, Y. (2017). A dynamic theory of mutual fund runs and liquidity management. Working paper.
+\end{thebibliography}
+
+\clearpage
+\section*{Figures}
+\begin{figure}[h]\centering\includegraphics[width=.95\textwidth]{../figs/fig5_ct_vs_discrete.png}
+\caption{Run threshold $\delta^*(\kappa)$: closed form (Theorem~\ref{thm:backlog}) against the discrete solver at window lengths of one quarter, one month and one week. The gap at quarterly windows is the lump channel.}\label{fig:conv}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=.95\textwidth]{../figs/fig7_design.png}
+\caption{Queue design. Lines: continuous-time thresholds; markers: discrete solver (o monthly, x quarterly). Blue: pro rata with lapse; orange: pro rata carried forward; red: FIFO; green: priority for 50\% of shocks.}\label{fig:design}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{../figs/fig6_policy_map.png}
+\caption{Policy map. By Proposition~\ref{prop:scale}, $\delta^*$ depends only on the cap multiple $\kappa/\kappa_1$ and the franchise $V_n$ ($\zeta=0.12$).}\label{fig:policy}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{../figs/fig8_empirics.png}
+\caption{Left: tendered shares as \% of outstanding across semi-liquid BDCs by quarter, with the median offer. Right: requests relative to the offer around each fund's first prorated tender.}\label{fig:emp}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=.6\textwidth]{../figs/fig2_fee_frontier.png}
+\caption{Minimum run-deterring fee at $\delta\to1$ (solver) against $f^\dagger(\kappa)$.}\label{fig:fee}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=.95\textwidth]{../figs/fig1_phase.png}
+\caption{Quarterly model: run equilibria in $(\kappa,\delta)$ for $\pi=0.32\%$ and $0.40\%$ (1{,}480 equilibrium solves).}\label{fig:phase}\end{figure}
+\end{document}

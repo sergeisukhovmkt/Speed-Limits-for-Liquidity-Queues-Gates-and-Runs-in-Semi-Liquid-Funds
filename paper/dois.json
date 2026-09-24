@@ -1,0 +1,313 @@
+{
+ "AllenGale1998": {
+  "doi": "10.1111/0022-1082.00052",
+  "sim": 1.0,
+  "title": "Optimal Financial Crises",
+  "year": 1998
+ },
+ "AngBollen2010": {
+  "doi": "10.1111/j.1755-053x.2010.01104.x",
+  "sim": 1.0,
+  "title": "Locked Up by a Lockup: Valuing Liquidity as a Real Option",
+  "year": 2010
+ },
+ "Aragon2007": {
+  "doi": "10.1016/j.jfineco.2005.11.001",
+  "sim": 0.993,
+  "title": "Share restrictions and asset pricing: Evidence from the hedge fund industry\u2606",
+  "year": 2007
+ },
+ "BernardoWelch2004": {
+  "doi": "10.1162/003355304772839542",
+  "sim": 1.0,
+  "title": "Liquidity and Financial Market Runs",
+  "year": 2004
+ },
+ "BlockEtAl2024": {
+  "doi": "10.1093/rcfs/cfae001",
+  "sim": 1.0,
+  "title": "A Survey of Private Debt Funds",
+  "year": 2024
+ },
+ "BrunnermeierPedersen2005": {
+  "doi": "10.1111/j.1540-6261.2005.00781.x",
+  "sim": 1.0,
+  "title": "Predatory Trading",
+  "year": 2005
+ },
+ "CGW2020": {
+  "doi": "10.1287/mnsc.2019.3353",
+  "sim": 1.0,
+  "title": "Swing Pricing for Mutual Funds: Breaking the Feedback Loop Between Fire Sales and Fund Redemptions",
+  "year": 2020
+ },
+ "CGW2023": {
+  "doi": "10.1146/annurev-financial-110921-100843",
+  "sim": 1.0,
+  "title": "Swing Pricing: Theory and Evidence",
+  "year": 2023
+ },
+ "CarlssonvanDamme1993": {
+  "doi": "10.2307/2951491",
+  "sim": 1.0,
+  "title": "Global Games and Equilibrium Selection",
+  "year": 1993
+ },
+ "ChalmersEdelenKadlec2001": {
+  "doi": "10.1111/0022-1082.00403",
+  "sim": 1.0,
+  "title": "On the Perils of Financial Intermediaries Setting Security Prices: The Mutual Fund Wild Card Option",
+  "year": 2001
+ },
+ "ChariJagannathan1988": {
+  "doi": "10.1111/j.1540-6261.1988.tb04606.x",
+  "sim": 1.0,
+  "title": "Banking Panics, Information, and Rational Expectations Equilibrium",
+  "year": 1988
+ },
+ "CGJ2010": {
+  "doi": "10.1016/j.jfineco.2010.03.016",
+  "sim": 1.0,
+  "title": "Payoff complementarities and financial fragility: Evidence from mutual fund outflows",
+  "year": 2010
+ },
+ "ChengMilbradt2012": {
+  "doi": "10.1093/rfs/hhr142",
+  "sim": 1.0,
+  "title": "The Hazards of Debt: Rollover Freezes, Incentives, and Bailouts",
+  "year": 2011
+ },
+ "ChernenkoErelPrilmeier2022": null,
+ "ChernenkoScharfstein2025": {
+  "doi": "10.2139/ssrn.5930356",
+  "sim": 1.0,
+  "title": "Private Credit and Financial Stability",
+  "year": 2026
+ },
+ "ChernenkoSunderam2016": {
+  "doi": "10.3386/w22391",
+  "sim": 1.0,
+  "title": "Liquidity Transformation in Asset Management: Evidence from the Cash Holdings of Mutual Funds",
+  "year": 2016
+ },
+ "ChernenkoSunderam2020": null,
+ "Cipriani2014": {
+  "doi": "10.2139/ssrn.2434524",
+  "sim": 1.0,
+  "title": "Gates, Fees, and Preemptive Runs",
+  "year": 2014
+ },
+ "CiprianiLaSpada2021": {
+  "doi": "10.2139/ssrn.3757602",
+  "sim": 1.0,
+  "title": "Sophisticated and Unsophisticated Runs",
+  "year": 2021
+ },
+ "CovalStafford2007": {
+  "doi": "10.1016/j.jfineco.2006.09.007",
+  "sim": 1.0,
+  "title": "Asset fire sales (and purchases) in equity markets",
+  "year": 2007
+ },
+ "DiamondDybvig1983": {
+  "doi": "10.1086/261155",
+  "sim": 1.0,
+  "title": "Bank Runs, Deposit Insurance, and Liquidity",
+  "year": 1983
+ },
+ "Engineer1989": {
+  "doi": "10.1016/0304-3932(89)90031-7",
+  "sim": 1.0,
+  "title": "Bank runs and the suspension of deposit convertibility",
+  "year": 1989
+ },
+ "EnnisKeister2009": {
+  "doi": "10.1016/j.jet.2009.05.001",
+  "sim": 0.985,
+  "title": "Run equilibria in the Green\u2013Lin model of financial intermediation",
+  "year": 2009
+ },
+ "EnnisKeister2010": {
+  "doi": "10.1016/j.jmoneco.2010.04.005",
+  "sim": 1.0,
+  "title": "Banking panics and policy responses",
+  "year": 2010
+ },
+ "FGH2021": {
+  "doi": "10.1016/j.jmoneco.2021.07.001",
+  "sim": 1.0,
+  "title": "Financial fragility in the COVID-19 crisis: The case of investment funds in corporate bond markets",
+  "year": 2021
+ },
+ "FGZ2026": {
+  "doi": "10.3386/w35385",
+  "sim": 1.0,
+  "title": "The Fragility of Semi-Liquid Private Credit Funds",
+  "year": 2026
+ },
+ "FMP2003": {
+  "doi": "10.1016/s0022-0531(02)00018-2",
+  "sim": 1.0,
+  "title": "Equilibrium selection in global games with strategic complementarities",
+  "year": 2003
+ },
+ "GLM2004": {
+  "doi": "10.1016/j.jfineco.2004.04.001",
+  "sim": 1.0,
+  "title": "An econometric model of serial correlation and illiquidity in hedge fund returns",
+  "year": 2004
+ },
+ "GJN2017": {
+  "doi": "10.1016/j.jfineco.2016.11.007",
+  "sim": 1.0,
+  "title": "Investor flows and fragility in corporate bond funds",
+  "year": 2017
+ },
+ "GoldsteinPauzner2005": {
+  "doi": "10.1111/j.1540-6261.2005.00762.x",
+  "sim": 0.982,
+  "title": "Demand\u2013Deposit Contracts and the Probability of Bank Runs",
+  "year": 2005
+ },
+ "GreenLin2003": {
+  "doi": "10.1016/s0022-0531(02)00017-0",
+  "sim": 1.0,
+  "title": "Implementing efficient allocations in a model of financial intermediation",
+  "year": 2003
+ },
+ "GreeneHodges2002": {
+  "doi": "10.1016/s0304-405x(02)00137-x",
+  "sim": 1.0,
+  "title": "The dilution impact of daily fund flows on open-end mutual funds",
+  "year": 2002
+ },
+ "HeManela2016": {
+  "doi": "10.1111/jofi.12202",
+  "sim": 0.979,
+  "title": "Information Acquisition in Rumor\u2010Based Bank Runs",
+  "year": 2016
+ },
+ "HeXiong2012": {
+  "doi": "10.1093/rfs/hhs004",
+  "sim": 1.0,
+  "title": "Dynamic Debt Runs",
+  "year": 2012
+ },
+ "HombertThesmar2014": {
+  "doi": "10.1016/j.jfineco.2013.09.003",
+  "sim": 1.0,
+  "title": "Overcoming limits of arbitrage: Theory and evidence",
+  "year": 2014
+ },
+ "HuangKeister2025": null,
+ "JinEtAl2022": {
+  "doi": "10.1093/rfs/hhab022",
+  "sim": 1.0,
+  "title": "Swing Pricing and Fragility in Open-End Mutual Funds",
+  "year": 2021
+ },
+ "KissEtAl2025": {
+  "doi": "10.2139/ssrn.5380425",
+  "sim": 1.0,
+  "title": "Redemption Fees and Gates in the Lab",
+  "year": 2025
+ },
+ "LewrickSchanz2017": {
+  "doi": "10.2139/ssrn.3055690",
+  "sim": 1.0,
+  "title": "Is the Price Right? Swing Pricing and Investor Redemptions",
+  "year": 2017
+ },
+ "LiEtAl2021": {
+  "doi": "10.1093/rfs/hhab065",
+  "sim": 1.0,
+  "title": "Liquidity Restrictions, Runs, and Central Bank Interventions: Evidence from Money Market Funds",
+  "year": 2021
+ },
+ "MaXiaoZeng2022": {
+  "doi": "10.1093/rfs/hhac007",
+  "sim": 1.0,
+  "title": "Mutual Fund Liquidity Transformation and Reverse Flight to Liquidity",
+  "year": 2022
+ },
+ "MattaPerotti2021": {
+  "doi": "10.2139/ssrn.3487535",
+  "sim": 0.987,
+  "title": "Pay, Stay or Delay ? How to Settle a Run",
+  "year": 2019
+ },
+ "MorrisShin1998": {
+  "doi": "10.1257/aer.90.1.316",
+  "sim": 0.935,
+  "title": "Unique Equilibrium in a Model of Self-Fulfilling Currency Attacks: Comment",
+  "year": 2000
+ },
+ "MSS2017": {
+  "doi": "10.1016/j.jmoneco.2017.03.008",
+  "sim": 1.0,
+  "title": "Redemption risk and cash hoarding by asset managers",
+  "year": 2017
+ },
+ "PeckShell2003": {
+  "doi": "10.1086/344803",
+  "sim": 1.0,
+  "title": "Equilibrium Bank Runs",
+  "year": 2003
+ },
+ "PREA": null,
+ "Roncalli2021": null,
+ "STW2016": {
+  "doi": "10.1257/aer.20140678",
+  "sim": 1.0,
+  "title": "Runs on Money Market Mutual Funds",
+  "year": 2016
+ },
+ "ShleiferVishny1992": {
+  "doi": "10.1111/j.1540-6261.1992.tb04661.x",
+  "sim": 1.0,
+  "title": "Liquidation Values and Debt Capacity: A Market Equilibrium Approach",
+  "year": 1992
+ },
+ "ShleiferVishny2011": {
+  "doi": "10.1257/jep.25.1.29",
+  "sim": 1.0,
+  "title": "Fire Sales in Finance and Macroeconomics",
+  "year": 2011
+ },
+ "Teo2011": {
+  "doi": "10.1016/j.jfineco.2010.11.003",
+  "sim": 1.0,
+  "title": "The liquidity risk of liquid hedge funds",
+  "year": 2011
+ },
+ "Voellmy2021": {
+  "doi": "10.1016/j.jbankfin.2021.106065",
+  "sim": 1.0,
+  "title": "Preventing runs with fees and gates",
+  "year": 2021
+ },
+ "Voellmy2024": {
+  "doi": "10.1016/j.jedc.2023.104789",
+  "sim": 1.0,
+  "title": "Preventing runs under sequential revelation of liquidity needs",
+  "year": 2024
+ },
+ "Wallace1988": {
+  "doi": "10.21034/qr.1241",
+  "sim": 1.0,
+  "title": "Another Attempt to Explain an Illiquid Banking System: The Diamond and Dybvig Model With Sequential Service Taken Seriously",
+  "year": 1988
+ },
+ "Zeng2017": {
+  "doi": "10.2139/ssrn.3723389",
+  "sim": 1.0,
+  "title": "A Dynamic Theory of Mutual Fund Runs and Liquidity Management",
+  "year": 2017
+ },
+ "Zitzewitz2003": {
+  "doi": "10.1093/jleo/19.2.245",
+  "sim": 1.0,
+  "title": "Who Cares About Shareholders? Arbitrage-Proofing Mutual Funds",
+  "year": 2003
+ }
+}

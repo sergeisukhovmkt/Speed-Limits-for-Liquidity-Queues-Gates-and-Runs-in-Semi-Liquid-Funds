@@ -1,0 +1,21 @@
+0.0032 LIFO-C 0.05 0.328 maxres 7.5e-05
+0.0032 LIFO-C 0.075 0.304 maxres 0.0e+00
+0.0032 LIFO-C 0.1 0.289 maxres 2.2e-16
+0.0032 LIFO-C 0.15 0.25 maxres 0.0e+00
+0.0032 LIFO-C 0.2 0.219 maxres 0.0e+00
+0.0032 FIFO-C 0.05 0.265 maxres 0.0e+00
+0.0032 FIFO-C 0.075 0.265 maxres 0.0e+00
+0.0032 FIFO-C 0.1 0.258 maxres 0.0e+00
+0.0032 FIFO-C 0.15 0.242 maxres 0.0e+00
+0.0032 FIFO-C 0.2 0.219 maxres 0.0e+00
+0.004 LIFO-C 0.05 0.617 maxres 5.3e-09
+0.004 LIFO-C 0.075 0.539 maxres 3.3e-16
+0.004 LIFO-C 0.1 0.515 maxres 0.0e+00
+0.004 LIFO-C 0.15 0.476 maxres 0.0e+00
+0.004 LIFO-C 0.2 0.437 maxres 0.0e+00
+0.004 FIFO-C 0.05 0.515 maxres 7.4e-05
+0.004 FIFO-C 0.075 0.46 maxres 0.0e+00
+0.004 FIFO-C 0.1 0.46 maxres 0.0e+00
+0.004 FIFO-C 0.15 0.445 maxres 0.0e+00
+0.004 FIFO-C 0.2 0.429 maxres 0.0e+00
+DONE
